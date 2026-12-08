@@ -1,32 +1,424 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>schmangogeezer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Professional residential and commercial electrical services. Contact us for a quote.">
+<title>Your Electrical Company | Professional Electricians</title>
 <style>
-    body {
-        background-image: url("./2CD47C67-8832-4495-9BF4-38DD1754785C.jpeg");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        min-height: 100vh;
-    }
+:root {
+--navy:#101c30;
+--blue:#2878ed;
+--light:#f4f7fb;
+--text:#182438;
+--muted:#69778a;
+}
+{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Helvetica,sans-serif;
+color:var(--text);line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(1140px,90%);margin:auto}
+header{
+background:var(--navy);color:white;
+position:sticky;top:0;z-index:100;
+}
+nav{height:78px;display:flex;align-items:center;
+justify-content:space-between}
+.logo{font-size:20px;font-weight:800;letter-spacing:1px}
+.logo span{color:#56a0ff}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a:hover{color:#72afff}
+.btn{
+display:inline-block;background:var(--blue);
+color:white;padding:13px 22px;border:0;
+border-radius:6px;font-weight:700;cursor:pointer;
+transition:.2s;
+}
+.btn:hover{background:#145ecb;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid white}
+.menu-toggle{display:none;background:none;color:white;
+border:0;font-size:27px;cursor:pointer}
+.hero{
+background:linear-gradient(100deg,rgba(8,19,37,.96),
+rgba(8,19,37,.68)),
+url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=85')
+center/cover;
+color:white;padding:115px 0 125px;
+}
+.hero-content{max-width:680px}
+.eyebrow{color:#73b2ff;font-size:13px;
+font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,65px);line-height:1.1;
+margin:18px 0}
+.hero p{font-size:18px;color:#d2dbe8;max-width:580px}
+.hero-actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:30px}
+.trust{
+background:white;display:grid;
+grid-template-columns:repeat(3,1fr);
+padding:27px 5%;gap:20px;text-align:center;
+box-shadow:0 5px 25px #17243812;
+}
+.trust strong{display:block;color:var(--navy)}
+.trust span{font-size:13px;color:var(--muted)}
+section{padding:85px 0}
+.section-title{text-align:center;max-width:680px;
+margin:0 auto 45px}
+.section-title h2{font-size:clamp(29px,4vw,40px);
+color:var(--navy);margin:10px 0}
+.section-title p{color:var(--muted)}
+.services-grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+}
+.service-card{
+padding:28px;border:1px solid #e6eaf0;
+border-radius:10px;transition:.25s;background:white;
+}
+.service-card:hover{transform:translateY(-5px);
+box-shadow:0 12px 30px #15253a12}
+.service-icon{font-size:30px;margin-bottom:12px}
+.service-card h3{margin-bottom:8px}
+.service-card p{color:var(--muted);font-size:14px}
+.about{background:var(--light)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;
+gap:55px;align-items:center}
+.about-image{width:100%;height:400px;object-fit:cover;
+border-radius:12px}
+.about h2{font-size:38px;line-height:1.2;margin:12px 0}
+.check{margin:14px 0;display:flex;gap:12px}
+.check span{color:var(--blue);font-weight:bold}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);
+gap:25px;text-align:center}
+.step{
+padding:25px;background:var(--light);border-radius:10px
+}
+.step-number{background:var(--blue);color:white;
+width:43px;height:43px;border-radius:50%;
+display:grid;place-items:center;margin:0 auto 15px;
+font-weight:bold}
+.cta{background:var(--navy);color:white;text-align:center}
+.cta h2{font-size:38px;margin-bottom:12px}
+.cta p{color:#cbd5e1;margin-bottom:25px}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;
+gap:45px;align-items:start}
+.contact-info{background:var(--navy);color:white;
+padding:32px;border-radius:12px}
+.contact-info h3{font-size:25px;margin-bottom:18px}
+.contact-item{padding:15px 0;border-bottom:1px solid #ffffff25}
+.contact-item small{color:#b5c7df}
+form{background:white;padding:30px;
+border:1px solid #e6eaf0;border-radius:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+input,select,textarea{
+width:100%;padding:13px;border:1px solid #dce2eb;
+border-radius:6px;margin-bottom:17px;background:white;
+}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%}
+#formMessage{margin-top:15px;color:#147b45;font-weight:bold}
+.faq-list{max-width:800px;margin:auto}
+details{padding:20px 5px;border-bottom:1px solid #e3e8ef}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);padding-top:12px}
+footer{background:#0a1425;color:white;padding:35px 0}
+.footer-inner{display:flex;justify-content:space-between;
+gap:20px;flex-wrap:wrap}
+footer p{color:#aebbd0;font-size:13px}
+@media(max-width:760px){
+.menu-toggle{display:block}
+.nav-links{display:none;position:absolute;top:78px;
+left:0;width:100%;background:var(--navy);
+flex-direction:column;padding:25px}
+.nav-links.open{display:flex}
+.nav-links .btn{width:100%;text-align:center}
+.hero{padding:85px 0}
+.trust{grid-template-columns:1fr}
+.services-grid{grid-template-columns:1fr 1fr}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+.process-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+.services-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr;gap:0}
+.about-image{height:280px}
+}
 </style>
-
 </head>
-
 <body>
-    <h1>this website isnt just one deadly, its 2 deadly</h1>
-
-    <p style="font-size: 50px;">
-        miguel falcs is on a leash!
-    </p>
-    <p style="font-size: 70px;">
-        im trying to learn how to make peak websites,
-        sell it. and make money.
-    </p>
-    <p>anyway boys i wont't take up to much time.
-        click this link.</p>
-        <a> href="https://www.chess.com/">play chess</a>
+<header>
+<div class="container">
+<nav>
+<a href="#" class="logo">YOUR <span>ELECTRICAL</span> CO.</a>
+<button class="menu-toggle" id="menuToggle"
+aria-label="Toggle navigation">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#faq">FAQs</a>
+<a href="#contact" class="btn">Get a Quote</a>
+</div>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="container hero-content">
+<div class="eyebrow">Your local electrical specialists</div>
+<h1>POWERING YOUR WORLD. ONE CONNECTION AT A TIME.</h1>
+<p>Reliable electrical services for homes and businesses.
+Professional workmanship, quality service and solutions
+you can count on.</p>
+<div class="hero-actions">
+<a href="#contact" class="btn">Request a Free Quote →</a>
+<a href="tel:0400000000" class="btn btn-outline">
+☎ Call Our Team
+</a>
+</div>
+</div>
+</section>
+<div class="trust container">
+<div><strong>Residential</strong><span>Home electrical solutions</span></div>
+<div><strong>Commercial</strong><span>Business electrical services</span></div>
+<div><strong>Quality Work</strong><span>Professional service</span></div>
+</div>
+<section id="services">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">What we do</div>
+<h2>Our Electrical Services</h2>
+<p>From small electrical jobs to larger installations,
+we've got your electrical needs covered.</p>
+</div>
+<div class="services-grid">
+<article class="service-card">
+<div class="service-icon">🏠</div>
+<h3>Residential Electrical</h3>
+<p>Home wiring, power points, lighting and general
+electrical installations.</p>
+</article>
+<article class="service-card">
+<div class="service-icon">🏢</div>
+<h3>Commercial Electrical</h3>
+<p>Electrical fit-outs, maintenance and installations
+for commercial properties.</p>
+</article>
+<article class="service-card">
+<div class="service-icon">💡</div>
+<h3>Lighting Installation</h3>
+<p>Indoor, outdoor, LED and energy-efficient
+lighting solutions.</p>
+</article>
+<article class="service-card">
+<div class="service-icon">⚡</div>
+<h3>Switchboard Upgrades</h3>
+<p>Switchboard upgrades and electrical safety
+improvements.</p>
+</article>
+<article class="service-card">
+<div class="service-icon">🔧</div>
+<h3>Electrical Repairs</h3>
+<p>Electrical fault finding, troubleshooting
+and repair services.</p>
+</article>
+<article class="service-card">
+<div class="service-icon">🌀</div>
+<h3>Ceiling Fans</h3>
+<p>Ceiling fan installations, replacements
+and electrical connections.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="about" id="about">
+<div class="container about-grid">
+<img class="about-image"
+src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1000&q=85"
+alt="Electrician carrying out electrical work">
+<div>
+<div class="eyebrow">Why choose us</div>
+<h2>Reliable Electrical Work. Done Right.</h2>
+<p>We believe in delivering quality electrical
+solutions with clear communication and professional
+service from start to finish.</p>
+<div class="check"><span>✓</span> Professional workmanship</div>
+<div class="check"><span>✓</span> Clear communication</div>
+<div class="check"><span>✓</span> Residential and commercial solutions</div>
+<div class="check"><span>✓</span> Customer-focused service</div>
+<a href="#contact" class="btn">Talk to Our Team</a>
+</div>
+</div>
+</section>
+<section>
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Simple process</div>
+<h2>How It Works</h2>
+<p>Getting your electrical job underway is easy.</p>
+</div>
+<div class="process-grid">
+<div class="step">
+<div class="step-number">1</div>
+<h3>Get in Touch</h3>
+<p>Call us or send through your quote request.</p>
+</div>
+<div class="step">
+<div class="step-number">2</div>
+<h3>Discuss Your Job</h3>
+<p>We discuss your requirements and next steps.</p>
+</div>
+<div class="step">
+<div class="step-number">3</div>
+<h3>Get It Sorted</h3>
+<p>Arrange the work and get your electrical
+project underway.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="cta">
+<div class="container">
+<h2>Need an Electrician?</h2>
+<p>Get in touch today to discuss your next electrical job.</p>
+<a href="#contact" class="btn">Request a Quote Today →</a>
+</div>
+</section>
+<section id="faq">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Have questions?</div>
+<h2>Frequently Asked Questions</h2>
+</div>
+<div class="faq-list">
+<details>
+<summary>What electrical services do you offer?</summary>
+<p>We offer residential and commercial electrical
+services, including installations, lighting,
+switchboards, repairs and maintenance.</p>
+</details>
+<details>
+<summary>How can I request a quote?</summary>
+<p>Complete our quote request form or contact
+our team directly by phone.</p>
+</details>
+<details>
+<summary>Do you service residential and commercial properties?</summary>
+<p>Our services are designed for both residential
+and commercial electrical projects.</p>
+</details>
+<details>
+<summary>Do you offer emergency electrical services?</summary>
+<p>Contact our team to confirm current availability
+for urgent electrical work.</p>
+</details>
+</div>
+</div>
+</section>
+<section id="contact" style="background:#f4f7fb">
+<div class="container">
+<div class="section-title">
+<div class="eyebrow">Let's talk</div>
+<h2>Request Your Free Quote</h2>
+<p>Tell us a little about your electrical project
+and we'll get back to you.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Get In Touch</h3>
+<div class="contact-item">
+<small>PHONE</small><br>
+<a href="tel:0400000000">0400 000 000</a>
+</div>
+<div class="contact-item">
+<small>EMAIL</small><br>
+<a href="mailto:info@example.com">info@example.com</a>
+</div>
+<div class="contact-item">
+<small>SERVICE AREA</small><br>
+Your local area
+</div>
+<div class="contact-item">
+<small>BUSINESS HOURS</small><br>
+Contact us for availability
+</div>
+</div>
+<form id="quoteForm">
+<div class="form-row">
+<div>
+<label for="name">Full Name </label>
+<input id="name" name="name" required
+placeholder="Your name">
+</div>
+<div>
+<label for="phone">Phone Number </label>
+<input id="phone" name="phone" type="tel"
+required placeholder="Your phone">
+</div>
+</div>
+<label for="email">Email Address </label>
+<input id="email" name="email" type="email"
+required placeholder="Your email address">
+<label for="service">What Service Do You Need? </label>
+<select id="service" name="service" required>
+<option value="">Select a service</option>
+<option>Residential Electrical</option>
+<option>Commercial Electrical</option>
+<option>Lighting Installation</option>
+<option>Switchboard Upgrade</option>
+<option>Electrical Repairs</option>
+<option>Ceiling Fan Installation</option>
+<option>Other</option>
+</select>
+<label for="message">Tell Us About Your Job</label>
+<textarea id="message" name="message"
+placeholder="Describe what you need..."></textarea>
+<button type="submit" class="btn">
+Send Quote Request →
+</button>
+<p id="formMessage" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-inner">
+<div>
+<div class="logo">YOUR <span>ELECTRICAL</span> CO.</div>
+<p>Professional electrical services.</p>
+</div>
+<p>© <span id="year"></span> Your Electrical Company.
+All rights reserved.</p>
+</div>
+</footer>
+<script>
+const toggle=document.getElementById('menuToggle');
+const nav=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{
+nav.classList.toggle('open');
+toggle.textContent=nav.classList.contains('open')?'✕':'☰';
+});
+nav.querySelectorAll('a').forEach(link=>{
+link.addEventListener('click',()=>{
+nav.classList.remove('open');
+toggle.textContent='☰';
+});
+});
+document.getElementById('year').textContent=
+new Date().getFullYear();
+document.getElementById('quoteForm').addEventListener(
+'submit',function(e){
+e.preventDefault();
+if(!this.reportValidity())return;
+document.getElementById('formMessage').textContent=
+'Thanks! Your details are ready. Connect this form to your email or booking system to receive enquiries.';
+this.reset();
+});
+</script>
 </body>
 </html>
+
